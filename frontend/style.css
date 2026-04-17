@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0b0f14, #0f1720);
+    color: white;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: #9ca3af;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #22c55e;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: radial-gradient(circle, rgba(34,197,94,0.2), transparent);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(to right, #22c55e, #16a34a);
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 20px rgba(34,197,94,0.6);
+    transform: scale(1.05);
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    margin: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Grid */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    background: #111827;
+    color: white;
+}
+select {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    background: #111827;
+    color: white;
+    border: none;
+}
+#marketResult .card {
+    width: 220px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid rgba(34,197,94,0.3);
+}
+
+#marketResult .card:hover {
+    box-shadow: 0 0 20px rgba(34,197,94,0.5);
+    transform: scale(1.05);
+}
+h3 {
+    color: #22c55e;
+    text-align: center;
+}
+input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    background: #111827;
+    color: white;
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+hr {
+    margin: 20px 0;
+    border: 1px solid rgba(34,197,94,0.3);
+}
+
+#diseaseName {
+    color: #22c55e;
+    font-size: 20px;
+}

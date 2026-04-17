@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroAI – Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--green:#2d6a4f;--lime:#74c69d;--gold:#d4a017;--cream:#f8f4ec;--dark:#1a2e1f;--muted:#6b7c6e}
+  body{
+    font-family:'DM Sans',sans-serif;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 30%,rgba(116,198,157,.2) 0%,transparent 65%),
+      radial-gradient(ellipse 50% 50% at 10% 80%,rgba(212,160,23,.12) 0%,transparent 65%),
+      var(--cream);
+    padding:2rem 1rem;
+  }
+  .card{
+    background:#fff;border-radius:24px;padding:2.8rem 2.5rem;
+    width:100%;max-width:400px;
+    box-shadow:0 20px 60px rgba(45,106,79,.14);
+    border:1px solid rgba(45,106,79,.1);
+    animation:fadeUp .5s ease both;
+  }
+  .back-link{margin-bottom:1.4rem}
+  .back-link a{color:var(--muted);text-decoration:none;font-size:.84rem;transition:color .2s}
+  .back-link a:hover{color:var(--green)}
+  .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--green);text-align:center;margin-bottom:.3rem}
+  .subtitle{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:1.8rem}
+  h2{font-family:'Playfair Display',serif;font-size:1.85rem;color:var(--dark);text-align:center;margin-bottom:1.6rem}
+
+  /* Welcome-back banner (shown when arriving from signup) */
+  .welcome-banner{
+    display:none;
+    background:linear-gradient(135deg,rgba(45,106,79,.08),rgba(116,198,157,.12));
+    border:1px solid rgba(45,106,79,.18);
+    border-radius:12px;padding:.75rem 1rem;
+    font-size:.85rem;color:var(--green);font-weight:500;
+    text-align:center;margin-bottom:1.4rem;
+  }
+  .welcome-banner.show{display:block}
+
+  .form-group{margin-bottom:1.2rem}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--dark);margin-bottom:.38rem;letter-spacing:.3px}
+
+  .input-wrap{position:relative}
+  input{
+    width:100%;padding:.78rem 1rem;
+    border:1.5px solid rgba(45,106,79,.2);border-radius:12px;
+    font-family:'DM Sans',sans-serif;font-size:.93rem;color:var(--dark);
+    background:var(--cream);outline:none;
+    transition:border-color .2s,box-shadow .2s,background .2s;
+  }
+  input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(45,106,79,.1);background:#fff}
+  input.prefilled{
+    border-color:var(--green);
+    background:#f0fdf4;
+    color:var(--dark);
+  }
+
+  /* show/hide password toggle */
+  .toggle-pass{
+    position:absolute;right:.85rem;top:50%;transform:translateY(-50%);
+    background:none;border:none;cursor:pointer;font-size:1rem;
+    color:var(--muted);padding:0;line-height:1;
+  }
+  .toggle-pass:hover{color:var(--green)}
+
+  .btn{
+    width:100%;padding:.9rem;background:var(--green);color:#fff;
+    border:none;border-radius:12px;
+    font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;
+    cursor:pointer;margin-top:.6rem;
+    transition:background .2s,transform .15s,box-shadow .2s;
+    box-shadow:0 4px 16px rgba(45,106,79,.25);
+  }
+  .btn:hover{background:var(--dark);transform:translateY(-1px);box-shadow:0 6px 22px rgba(45,106,79,.3)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+
+  .divider{display:flex;align-items:center;gap:.8rem;margin:1.2rem 0}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(45,106,79,.12)}
+  .divider span{color:var(--muted);font-size:.78rem}
+
+  .msg{text-align:center;font-size:.86rem;padding:.6rem 1rem;border-radius:10px;margin-top:.9rem;display:none}
+  .msg.error  {background:#fef2f2;color:#dc2626;border:1px solid #fecaca;display:block}
+  .msg.success{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;display:block}
+
+  .footer-link{text-align:center;margin-top:1.3rem;font-size:.87rem;color:var(--muted)}
+  .footer-link a{color:var(--green);font-weight:600;text-decoration:none}
+  .footer-link a:hover{text-decoration:underline}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="back-link"><a href="welcome.html">← Back to Home</a></div>
+  <div class="logo">🌾 AgroAI</div>
+  <div class="subtitle">Smart Farming Platform</div>
+  <h2>Welcome Back</h2>
+
+  <!-- Banner shown when arriving from signup -->
+  <div class="welcome-banner" id="welcomeBanner">
+    🎉 Account created! Your email is pre-filled — just enter your password.
+  </div>
+
+  <div class="form-group">
+    <label for="emailInput">Email Address</label>
+    <div class="input-wrap">
+      <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="pass">Password</label>
+    <div class="input-wrap">
+      <input id="pass" type="password" placeholder="Enter your password" autocomplete="current-password">
+      <button class="toggle-pass" type="button" onclick="togglePass()" title="Show/hide password">👁️</button>
+    </div>
+  </div>
+
+  <button class="btn" id="loginBtn" onclick="login()">Login →</button>
+  <div class="msg" id="msg"></div>
+
+  <div class="divider"><span>or</span></div>
+  <div class="footer-link">Don't have an account? <a href="signup.html">Sign Up</a></div>
+</div>
+
+<script>
+// ── Auto-fill email passed from signup page ─────────────────
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const email  = params.get("email");
+  if (email) {
+    const input = document.getElementById("emailInput");
+    input.value = decodeURIComponent(email);
+    input.classList.add("prefilled");
+    document.getElementById("welcomeBanner").classList.add("show");
+    // Focus password field so user can just type password
+    setTimeout(() => document.getElementById("pass").focus(), 300);
+  }
+})();
+
+// ── Login ───────────────────────────────────────────────────
+async function login() {
+  const e   = document.getElementById("emailInput").value.trim();
+  const p   = document.getElementById("pass").value;
+  const btn = document.getElementById("loginBtn");
+
+  clearMsg();
+  if (!e || !p) { showMsg("Please enter your email and password.", "error"); return; }
+
+  btn.disabled = true; btn.textContent = "Logging in…";
+  try {
+    const res  = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: e, password: p })
+    });
+    const data = await res.json();
+    if (data.success) {
+      sessionStorage.setItem("loggedIn",  "true");
+      sessionStorage.setItem("username",  data.username || e.split("@")[0]);
+      sessionStorage.setItem("email",     e);
+      showMsg("Login successful! Redirecting…", "success");
+      setTimeout(() => window.location.href = "dashboard.html", 1000);
+    } else {
+      showMsg("Invalid email or password.", "error");
+      btn.disabled = false; btn.textContent = "Login →";
+    }
+  } catch {
+    showMsg("Cannot reach server. Make sure it is running on port 3000.", "error");
+    btn.disabled = false; btn.textContent = "Login →";
+  }
+}
+
+// ── Toggle password visibility ──────────────────────────────
+function togglePass() {
+  const input = document.getElementById("pass");
+  input.type  = input.type === "password" ? "text" : "password";
+}
+
+function showMsg(t, type) { const el=document.getElementById("msg"); el.textContent=t; el.className="msg "+type; }
+function clearMsg()       { const el=document.getElementById("msg"); el.className="msg"; el.textContent=""; }
+document.addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+</script>
+</body>
+</html>

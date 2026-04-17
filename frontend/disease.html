@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h2>🌾 AgroAI</h2>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+
+<div class="card">
+
+<h2>🌿 Smart Disease Detection</h2>
+
+<!-- Symptoms Input -->
+<label>Enter Symptoms</label>
+<input id="symptoms" placeholder="e.g. yellow leaves, white spots">
+
+<br><br>
+
+<!-- Image Upload -->
+<label>Upload Image (Optional)</label>
+<input type="file" accept="image/*" onchange="preview(event)">
+<br><br>
+
+<img id="img" width="200" style="display:none; border-radius:10px;">
+
+<br><br>
+
+<button onclick="detectDisease()">Detect Disease</button>
+
+<hr>
+
+<h3 id="diseaseName"></h3>
+<p id="symptomOut"></p>
+<p id="solution"></p>
+<p id="prevention"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

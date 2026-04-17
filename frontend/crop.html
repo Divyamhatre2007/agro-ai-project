@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+
+<h2>🌱 Crop Recommendation System</h2>
+
+<!-- Soil Type -->
+<label>Soil Type</label><br>
+<select id="soil">
+    <option value="loamy">Loamy</option>
+    <option value="clay">Clay</option>
+    <option value="sandy">Sandy</option>
+</select><br><br>
+
+<!-- pH -->
+<label>Soil pH (0 - 14)</label><br>
+<input type="number" id="ph" step="0.1" placeholder="e.g. 6.5"><br>
+
+<!-- Moisture -->
+<label>Moisture (%)</label><br>
+<input type="number" id="moisture" placeholder="e.g. 60"><br>
+
+<!-- Temperature -->
+<label>Temperature (°C)</label><br>
+<input type="number" id="temp" placeholder="e.g. 25"><br>
+
+<button onclick="recommend()">Get Recommendation</button>
+
+<h3 id="result"></h3>
+<p id="details"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

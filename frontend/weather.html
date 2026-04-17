@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h2>🌾 AgroAI</h2>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+
+<div class="card">
+
+<h2>🌦️ Weather Information</h2>
+
+<input id="city" placeholder="Enter City (e.g. Mumbai)">
+<button onclick="getWeather()">Get Weather</button>
+
+<h3 id="weatherResult"></h3>
+
+</div>
+
+<script>
+async function getWeather() {
+
+    let city = document.getElementById("city").value.trim();
+
+    let apiKey = "4796ef3e2e6005f5b167a72f2e403111";
+
+    let url = `https://api.openweathermap.org/data/2.5/weather?q=${city},IN&appid=${apiKey}&units=metric`;
+
+    try {
+        let res = await fetch(url);
+        let data = await res.json();
+
+        console.log(data); // debug
+
+        if(data.cod === 200) {
+            document.getElementById("weatherResult").innerText =
+            "🌡 Temperature: " + data.main.temp + "°C\n" +
+            "🌥 Condition: " + data.weather[0].description + "\n" +
+            "💧 Humidity: " + data.main.humidity + "%";
+        } else {
+            document.getElementById("weatherResult").innerText =
+            "❌ " + data.message;
+        }
+
+    } catch (error) {
+        document.getElementById("weatherResult").innerText =
+        "⚠️ Error fetching data";
+    }
+}
+</script>
+
+</body>
+</html>

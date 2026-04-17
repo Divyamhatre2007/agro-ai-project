@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chatbot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+<h2>💬 AgroAI Chatbot</h2>
+
+<div id="chatbox"></div>
+
+<input id="msg" placeholder="Ask something...">
+<button onclick="send()">Send</button>
+
+</div>
+
+<script>
+function send() {
+    let msg = document.getElementById("msg").value;
+    let box = document.getElementById("chatbox");
+
+    let reply = "";
+
+    if(msg.includes("soil")) reply = "Loamy soil is best for wheat.";
+    else if(msg.includes("rice")) reply = "Rice needs high water.";
+    else reply = "Please ask agriculture related question.";
+
+    box.innerHTML += "<p>You: " + msg + "</p>";
+    box.innerHTML += "<p>AI: " + reply + "</p>";
+}
+</script>
+
+</body>
+</html>

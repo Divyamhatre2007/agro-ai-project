@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Prices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h2>🌾 AgroAI Market</h2>
+<a href="dashboard.html">Dashboard</a>
+</nav>
+
+<div class="hero">
+<h1>💹 Crop Market Prices</h1>
+<p>Check latest crop prices city-wise</p>
+</div>
+
+<div class="card">
+
+<!-- ✅ City Input with Suggestions -->
+<label>Enter City</label>
+<input list="cities" id="city" placeholder="Type city (e.g. Mumbai, Alibag, Delhi)">
+
+<datalist id="cities">
+    <option value="Mumbai">
+    <option value="Pune">
+    <option value="Nagpur">
+    <option value="Delhi">
+    <option value="Chennai">
+    <option value="Kolhapur">
+    <option value="Nashik">
+</datalist>
+
+<br><br>
+
+<!-- ✅ Area Input -->
+<label>Enter Area (Optional)</label>
+<input id="area" placeholder="e.g. Vikhroli">
+
+<br><br>
+
+<!-- ✅ Single Button -->
+<button onclick="getPrices()">Get Prices</button>
+
+</div>
+
+<!-- Result Section -->
+<div id="marketResult" class="grid"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
